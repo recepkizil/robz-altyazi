@@ -30,6 +30,19 @@ sealed class Okuyucu
                     if (motor != null) break;
                 }
         }
+        // İngilizce paketi yoksa Windows'un kendi dilinin (ör. Türkçe) tanıyıcısı: Latin harfli olduğu için
+        // İngilizce altyazıyı da okur. Böylece ek kurulum gerekmez.
+        if (motor == null)
+        {
+            motor = OcrEngine.TryCreateFromUserProfileLanguages();
+            if (motor != null) Kayit.Yaz($"İngilizce yazı tanıma yok; {motor.RecognizerLanguage.LanguageTag} tanıyıcısı kullanılıyor");
+        }
+        if (motor == null)
+        {
+            var diller = string.Join(", ", OcrEngine.AvailableRecognizerLanguages.Select(d => d.LanguageTag));
+            Kayit.Yaz($"Yazı tanıma dili bulunamadı. Yüklü diller: {(diller.Length == 0 ? "yok" : diller)}");
+        }
+        else Kayit.Yaz($"Yazı tanıma dili: {motor.RecognizerLanguage.LanguageTag}");
         return motor == null ? null : new Okuyucu(a, motor);
     }
 

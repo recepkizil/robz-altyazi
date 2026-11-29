@@ -10,7 +10,7 @@
     <AssemblyName>RobzAltyazi</AssemblyName>
     <RootNamespace>RobzAltyazi</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>Robz Altyazı</Product>
     <Description>Robz Play için Türkçe altyazı katmanı (CouchSubs GTA 6 paketi)</Description>
 
